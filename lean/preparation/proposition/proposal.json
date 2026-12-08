@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Graphs are finite, undirected and simple, with at least one edge.",
+      "id": "order-and-coloring",
+      "lean_fragment": "def LinOrder15.ends (e : Fin 15 × Fin 15) : Finset (Fin 15) :=\n  {e.1, e.2}\n\n/-- An attainable positive span uses a nonempty finite simple graph.\nThe spectrum of an isolated vertex is allowed to be empty. -/\ndef LinOrder15.Attainable (w : ℕ) : Prop :=\n  0 < w ∧\n  ∃ (edges : Finset (Fin 15 × Fin 15)) (color : Fin 15 × Fin 15 → ℕ)\n    (first stop : Fin 15 → ℕ),\n    (∀ e ∈ edges, e.1 < e.2) ∧\n    (∀ e ∈ edges, 1 ≤ color e ∧ color e ≤ w) ∧\n    (∀ e ∈ edges, ∀ f ∈ edges, ∀ v ∈ LinOrder15.ends e,\n      v ∈ LinOrder15.ends f → color e = color f → e = f) ∧\n    (∀ t : ℕ, 1 ≤ t → t ≤ w → ∃ e ∈ edges, color e = t) ∧\n    (∀ v : Fin 15, ∀ t : ℕ,\n      (∃ e ∈ edges, color e = t ∧ v ∈ LinOrder15.ends e) ↔\n        first v ≤ t ∧ t < stop v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Lemma 3.6 gives $D(15)=5$, so $W^*(15)=23$.",
+      "id": "takagi-bound-at-15",
+      "lean_fragment": "def LinOrder15.wStar : ℕ := 2 * 15 - 2 - (4 + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the upper bound attained at order $15$?",
+      "id": "greatest-span",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  IsGreatest {w : ℕ | LinOrder15.Attainable w} LinOrder15.wStar",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bcbd71652475fd0e647687b3b005767d36f4af4e",
+  "reading": {
+    "en": {
+      "contribution": "This finite instance asks whether any interval edge-coloring on the full fifteen-vertex set attains the Takagi upper bound of 23.",
+      "credit": "Yu-Chia Lin defines the graph class and proves 22 ≤ M(15) ≤ 23 in arXiv:2612.05310v1, dated 3 December 2026. The §11 concluding perspective on printed page 31 names 15 as the first order in the remaining classification. The Omega Institute's TrureTuring team established this instance in the separately cited formal result.",
+      "motivation": "Lin's Takagi bound and the odd-order lower bound leave two possible spans at order 15.",
+      "statement": "For an interval-colorable graph $G$, write $W(G)$ for its largest attainable span, and put\n$$M(n)=\\max_{\\lvert V(G)\\rvert=n}W(G),$$\nwhere the maximum ranges over all interval-colorable graphs under the stated assumptions. Lin's Takagi bound is defined by\n$$T(x)=\\sum_{j=0}^{\\infty}2^{-j}\\operatorname{dist}(2^jx,\\mathbb{Z}),\\qquad\nD(n)=\\lceil nT(1/n)\\rceil,\\qquad W^*(n)=2n-2-D(n).$$\nLemma 3.6 gives $D(15)=5$, so $W^*(15)=23$.\nIs the upper bound attained at order $15$?\n$$M(15)=W^*(15).$$",
+      "title": "Lin’s interval edge-coloring equality question at order 15"
+    },
+    "zh": {
+      "contribution": "本题判定完整的 15 顶点集上是否存在达到 Takagi 上界 23 的区间边着色。",
+      "credit": "Yu-Chia Lin 在 2026 年 12 月 3 日发布的 arXiv:2612.05310v1 中定义图类并证明 22 ≤ M(15) ≤ 23。第 11 节结语（印刷页 31）从 15 阶开始提出余下奇数阶的等号分类。The Omega Institute 的 TrureTuring 研究团队随后给出了此有限实例的形式化解答。",
+      "motivation": "Lin 的 Takagi 上界和奇数阶下界将 15 阶的最大跨度缩小为 22 或 23。",
+      "statement": "对任一存在区间边着色的图 $G$，令 $W(G)$ 为其可达到的最大跨度，并令\n$$M(n)=\\max_{\\lvert V(G)\\rvert=n}W(G),$$\n其中最大值遍历满足下述假设的全部存在区间边着色的图。Lin 的 Takagi 上界定义为\n$$T(x)=\\sum_{j=0}^{\\infty}2^{-j}\\operatorname{dist}(2^jx,\\mathbb{Z}),\\qquad\nD(n)=\\lceil nT(1/n)\\rceil,\\qquad W^*(n)=2n-2-D(n).$$\n由引理 3.6 可得 $D(15)=5$，故 $W^*(15)=23$。\n问在 $15$ 阶时能否达到此上界，即\n$$M(15)=W^*(15).$$",
+      "title": "Lin 的 15 阶区间边着色等号问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-055218-C99C-LinIntervalEdgeColoringOrder15",
+  "review_scope": {
+    "boundary_cases": "Isolates have empty half-open spectra, including first = stop. The graph may be disconnected. Coverage at color 1 guarantees a present edge because the span is positive.",
+    "correspondence": {
+      "conclusion": "The greatest admissible span equals 23, so a span-23 coloring exists and every admissible span is at most 23.",
+      "correspondence": "Label all vertices by Fin 15 and store each edge as its increasing pair. The palette, coverage, properness and half-open spectrum clauses recover precisely the interval colorings of Section 1. IsGreatest expresses the maximum over these colorings and hence the maximum of W(G) over the graphs.",
+      "definitions": "Section 1 defines interval edge-coloring, graph span W(G), M(n), and the Takagi bound W*(n). Lemma 3.6 gives the value 23 at this order.",
+      "hypotheses": "The graph is finite and simple and has exactly fifteen vertices and at least one edge. Distinct incident edges have distinct colors, the full color palette is used, and each nonisolated spectrum is consecutive.",
+      "reviewer": "site-review-RDpBXmtoaktjCb9wjvW1uoEnpoFGunoyHKRs9r36EBo",
+      "scope": "This is the order-15 equality instance. Other orders have their own values and witnesses. The general odd-order classification and the remaining non-divisible clique-restricted cases of M_r(n) are separate problems raised in the same paragraph.",
+      "source_statement": "Lin's §11 conclusion, arXiv:2612.05310v1, printed page 31, asks which odd orders attain M(n) = W*(n), beginning at n = 15. The published question is the n = 15 instance."
+    },
+    "dependencies": "The frozen target imports Mathlib for Finset, natural numbers and IsGreatest. Lin's Lemma 3.6 evaluates the Takagi deficit at 15. TrureTuring's separately pinned proof uses the equivalent IntervalColoring.Coloring carrier and IntervalOrder15.exactOptimum15.",
+    "domains": "Exactly fifteen vertices, with the entire vertex set labeled by Fin 15. Edges are unordered pairs of distinct vertices, with no multiplicity. The palette and span are positive natural numbers.",
+    "nonvacuity": "One edge with color 1 and thirteen isolated vertices gives an admissible span. Every admissible span is at most the number of edges by global color coverage, so the finite labeled graph model has a greatest admissible span.",
+    "preparer": "site-publication-bcbd71652475fd0e647687b3b005767d36f4af4e",
+    "reviewer": "site-review-RDpBXmtoaktjCb9wjvW1uoEnpoFGunoyHKRs9r36EBo",
+    "source_sha256": "f44a295a3a7d1ca26245106ad394a2e418979147b4642c9c9cdb1b46d4a39743",
+    "target_digest": "ea3c1ef7ae42eecb62ce34bf3cc37bb46536a4b7ffb7cc8fc79caf8a5cdafb68"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yu-Chia Lin"
+    ],
+    "locator": "arXiv:2612.05310v1, §11 concluding perspective (printed p. 31), order 15 of the odd-order question M(n) = W*(n).",
+    "path": "README.md",
+    "prior_credit": "Yu-Chia Lin (v1, 3 Dec 2026) defined the entire graph class in §1. Theorem 1.1 and Lemma 3.6 give W*(15)=23 and its universal upper bound. Theorem 1.2 gives 22 ≤ M(15) ≤ 23, determines all even orders, and proves equality in the odd families n=2^j+1 and n=3·2^j+1 (j≥1). Proposition 11.2 proves M(11)=15=W*(11)−1. The order-15 equality is left open in §11. The TrureTuring research team at The Omega Institute subsequently proved M(15)=23 with a checked 92-edge witness and a universal upper bound in IntervalOrder15.exactOptimum15 at revision 6a75e45ffa17e072af804ba14016546336421869. The pinned blueprint explicitly registers this resolution for order 15; the team's proof is cited separately from Lin's published bounds.",
+    "revision": "bcbd71652475fd0e647687b3b005767d36f4af4e",
+    "sha256": "f44a295a3a7d1ca26245106ad394a2e418979147b4642c9c9cdb1b46d4a39743"
+  },
+  "source_digest": "f44a295a3a7d1ca26245106ad394a2e418979147b4642c9c9cdb1b46d4a39743",
+  "sources": {
+    "README.md": {
+      "sha256": "f44a295a3a7d1ca26245106ad394a2e418979147b4642c9c9cdb1b46d4a39743"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-!\nThe order-15 equality question of Yu-Chia Lin, arXiv:2612.05310v1, §11.\nAn edge is an increasing pair from the entire 15-element vertex set.\n-/\n\ndef LinOrder15.ends (e : Fin 15 × Fin 15) : Finset (Fin 15) :=\n  {e.1, e.2}\n\n/-- An attainable positive span uses a nonempty finite simple graph.\nThe spectrum of an isolated vertex is allowed to be empty. -/\ndef LinOrder15.Attainable (w : ℕ) : Prop :=\n  0 < w ∧\n  ∃ (edges : Finset (Fin 15 × Fin 15)) (color : Fin 15 × Fin 15 → ℕ)\n    (first stop : Fin 15 → ℕ),\n    (∀ e ∈ edges, e.1 < e.2) ∧\n    (∀ e ∈ edges, 1 ≤ color e ∧ color e ≤ w) ∧\n    (∀ e ∈ edges, ∀ f ∈ edges, ∀ v ∈ LinOrder15.ends e,\n      v ∈ LinOrder15.ends f → color e = color f → e = f) ∧\n    (∀ t : ℕ, 1 ≤ t → t ≤ w → ∃ e ∈ edges, color e = t) ∧\n    (∀ v : Fin 15, ∀ t : ℕ,\n      (∃ e ∈ edges, color e = t ∧ v ∈ LinOrder15.ends e) ↔\n        first v ≤ t ∧ t < stop v)\n\n/-- By Lemma 3.6, D(15) = 4 + 1, so this is W*(15). -/\ndef LinOrder15.wStar : ℕ := 2 * 15 - 2 - (4 + 1)\n\n/-- M(15) = W*(15), with attainment and maximality both required. -/\ndef wishpool_target_prop : Prop :=\n  IsGreatest {w : ℕ | LinOrder15.Attainable w} LinOrder15.wStar\n",
+    "state": "preparing",
+    "target_digest": "ea3c1ef7ae42eecb62ce34bf3cc37bb46536a4b7ffb7cc8fc79caf8a5cdafb68"
+  },
+  "target_id": "proposition"
+}
