@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-055218-C99C-LinIntervalEdgeColoringOrder15",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For an interval-colorable graph $G$, write $W(G)$ for its largest attainable span, and put\n$$M(n)=\\max_{\\lvert V(G)\\rvert=n}W(G),$$\nwhere the maximum ranges over all interval-colorable graphs under the stated assumptions. Lin's Takagi bound is defined by\n$$T(x)=\\sum_{j=0}^{\\infty}2^{-j}\\operatorname{dist}(2^jx,\\mathbb{Z}),\\qquad\nD(n)=\\lceil nT(1/n)\\rceil,\\qquad W^*(n)=2n-2-D(n).$$\nLemma 3.6 gives $D(15)=5$, so $W^*(15)=23$.\nIs the upper bound attained at order $15$?\n$$M(15)=W^*(15).$$",
+          "title": "Lin’s interval edge-coloring equality question at order 15",
+          "value": "At this odd order Lin's theorem narrows the maximum to $22$ or $23$. The equality question decides whether the Takagi bound can be attained on exactly $15$ vertices and contributes one case to the classification of odd-order extremizers."
+        },
+        "zh": {
+          "statement": "对任一存在区间边着色的图 $G$，令 $W(G)$ 为其可达到的最大跨度，并令\n$$M(n)=\\max_{\\lvert V(G)\\rvert=n}W(G),$$\n其中最大值遍历满足下述假设的全部存在区间边着色的图。Lin 的 Takagi 上界定义为\n$$T(x)=\\sum_{j=0}^{\\infty}2^{-j}\\operatorname{dist}(2^jx,\\mathbb{Z}),\\qquad\nD(n)=\\lceil nT(1/n)\\rceil,\\qquad W^*(n)=2n-2-D(n).$$\n由引理 3.6 可得 $D(15)=5$，故 $W^*(15)=23$。\n问在 $15$ 阶时能否达到此上界，即\n$$M(15)=W^*(15).$$",
+          "title": "Lin 的 15 阶区间边着色等号问题",
+          "value": "在这个奇数阶，Lin 的定理将最大跨度缩小到 $22$ 或 $23$。等号问题判定恰有 $15$ 个顶点的图能否达到 Takagi 上界，并为奇数阶极值图的分类提供一个实例。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yu-Chia Lin"
+        ],
+        "locator": "arXiv:2612.05310v1, §11 concluding perspective (printed p. 31), order 15 of the odd-order question M(n) = W*(n).",
+        "path": "README.md",
+        "prior_credit": "Yu-Chia Lin (v1, 3 Dec 2026) defined the entire graph class in §1. Theorem 1.1 and Lemma 3.6 give W*(15)=23 and its universal upper bound. Theorem 1.2 gives 22 ≤ M(15) ≤ 23, determines all even orders, and proves equality in the odd families n=2^j+1 and n=3·2^j+1 (j≥1). Proposition 11.2 proves M(11)=15=W*(11)−1. The order-15 equality is left open in §11. The TrureTuring research team at The Omega Institute subsequently proved M(15)=23 with a checked 92-edge witness and a universal upper bound in IntervalOrder15.exactOptimum15 at revision 6a75e45ffa17e072af804ba14016546336421869. The pinned blueprint explicitly registers this resolution for order 15; the team's proof is cited separately from Lin's published bounds.",
+        "revision": "bcbd71652475fd0e647687b3b005767d36f4af4e",
+        "sha256": "f44a295a3a7d1ca26245106ad394a2e418979147b4642c9c9cdb1b46d4a39743"
+      },
+      "state": "preparing",
+      "target_digest": "ea3c1ef7ae42eecb62ce34bf3cc37bb46536a4b7ffb7cc8fc79caf8a5cdafb68"
+    }
+  }
 }
