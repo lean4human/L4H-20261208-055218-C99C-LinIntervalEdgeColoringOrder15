@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Isolates have empty half-open spectra, including first = stop. The graph may be disconnected. Coverage at color 1 guarantees a present edge because the span is positive.",
+      "clause": "order-and-coloring",
+      "conclusion": "Attainable w holds exactly for order-15 interval w-colorings under the source assumptions.",
+      "definitions": "Increasing pairs are canonical simple edges. The half-open local spectrum represents the inclusive interval in Section 1 by setting stop to one above its last color.",
+      "dependencies": "The frozen target imports Mathlib for Finset, natural numbers and IsGreatest. Lin's Lemma 3.6 evaluates the Takagi deficit at 15. TrureTuring's separately pinned proof uses the equivalent IntervalColoring.Coloring carrier and IntervalOrder15.exactOptimum15.",
+      "hypotheses": "Positive span, edges with colors from 1 through w, global palette coverage, properness at shared endpoints, and an exact interval spectrum at each vertex.",
+      "nonvacuity": "One edge with color 1 and thirteen isolated vertices gives an admissible span. Every admissible span is at most the number of edges by global color coverage, so the finite labeled graph model has a greatest admissible span.",
+      "quantifiers": "Existential edge set and coloring on the full Fin 15 vertex set, with the graph and coloring conditions quantified over every eligible edge, vertex or color.",
+      "scope_and_credit": "Yu-Chia Lin defines the graph class and proves 22 ≤ M(15) ≤ 23 in arXiv:2612.05310v1, dated 3 December 2026. The §11 concluding perspective on printed page 31 names 15 as the first order in the remaining classification. The Omega Institute's TrureTuring team established this instance in the separately cited formal result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Isolates have empty half-open spectra, including first = stop. The graph may be disconnected. Coverage at color 1 guarantees a present edge because the span is positive.",
+      "clause": "takagi-bound-at-15",
+      "conclusion": "D(15) = 5 and the frozen wStar definition reduces to 23.",
+      "definitions": "D(n) is the ceiling of nT(1/n). W*(n) is 2n − 2 − D(n).",
+      "dependencies": "The frozen target imports Mathlib for Finset, natural numbers and IsGreatest. Lin's Lemma 3.6 evaluates the Takagi deficit at 15. TrureTuring's separately pinned proof uses the equivalent IntervalColoring.Coloring carrier and IntervalOrder15.exactOptimum15.",
+      "hypotheses": "Here q = ceil(log₂ 15) = 4 and 3·2^(q−2) = 12 < 15 < 2^q = 16.",
+      "nonvacuity": "One edge with color 1 and thirteen isolated vertices gives an admissible span. Every admissible span is at most the number of edges by global color coverage, so the finite labeled graph model has a greatest admissible span.",
+      "quantifiers": "Lemma 3.6 is specialized to n = 15.",
+      "scope_and_credit": "Yu-Chia Lin defines the graph class and proves 22 ≤ M(15) ≤ 23 in arXiv:2612.05310v1, dated 3 December 2026. The §11 concluding perspective on printed page 31 names 15 as the first order in the remaining classification. The Omega Institute's TrureTuring team established this instance in the separately cited formal result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Isolates have empty half-open spectra, including first = stop. The graph may be disconnected. Coverage at color 1 guarantees a present edge because the span is positive.",
+      "clause": "greatest-span",
+      "conclusion": "M(15) equals W*(15), the equality asked for at order 15.",
+      "definitions": "Taking the greatest span over all eligible colorings is the same extremum as taking the greatest W(G) over all interval-colorable graphs.",
+      "dependencies": "The frozen target imports Mathlib for Finset, natural numbers and IsGreatest. Lin's Lemma 3.6 evaluates the Takagi deficit at 15. TrureTuring's separately pinned proof uses the equivalent IntervalColoring.Coloring carrier and IntervalOrder15.exactOptimum15.",
+      "hypotheses": "Exactly the positive spans in the frozen Attainable predicate are used.",
+      "nonvacuity": "One edge with color 1 and thirteen isolated vertices gives an admissible span. Every admissible span is at most the number of edges by global color coverage, so the finite labeled graph model has a greatest admissible span.",
+      "quantifiers": "IsGreatest requires membership at 23 and w ≤ 23 for each attainable span w.",
+      "scope_and_credit": "Yu-Chia Lin defines the graph class and proves 22 ≤ M(15) ≤ 23 in arXiv:2612.05310v1, dated 3 December 2026. The §11 concluding perspective on printed page 31 names 15 as the first order in the remaining classification. The Omega Institute's TrureTuring team established this instance in the separately cited formal result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "81106173137ef3e58fe5b40885a55e5cd060ab05909e4e99d2679ad736174e3d",
+  "repository": "lean4human/L4H-20261208-055218-C99C-LinIntervalEdgeColoringOrder15",
+  "reviewer_operation": "site-review-RDpBXmtoaktjCb9wjvW1uoEnpoFGunoyHKRs9r36EBo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the fixed 3 December 2026 arXiv v1, Section 1, Theorems 1.1 and 1.2, Lemma 3.6 and the Section 11 concluding perspective against both language versions, the frozen manuscript and the canonical Lean file. Relabeling and sorting edge endpoints covers exactly all finite simple graphs of order 15. The color-1 coverage forces a present edge, and the spectrum equivalence gives exactly the required intervals, including empty spectra at isolates. The ceiling formula uses q = 4 and 12 < 15 < 16 to give D(15) = 5. The greatest-element statement is equivalent to attainment of the upper endpoint of Lin's 22–23 range. The order-19, 21 and 23 instances, general classification, and clique-restricted extremum have distinct scopes. Lin receives credit for the question and published bounds, and the TrureTuring team receives credit for the subsequently proved finite instance.",
+  "source_digest": "f44a295a3a7d1ca26245106ad394a2e418979147b4642c9c9cdb1b46d4a39743",
+  "target_id": "proposition"
+}

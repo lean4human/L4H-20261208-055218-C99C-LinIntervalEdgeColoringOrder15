@@ -24,6 +24,30 @@
           "value": "在这个奇数阶，Lin 的定理将最大跨度缩小到 $22$ 或 $23$。等号问题判定恰有 $15$ 个顶点的图能否达到 Takagi 上界，并为奇数阶极值图的分类提供一个实例。"
         }
       },
+      "review": {
+        "boundary_cases": "Isolates have empty half-open spectra, including first = stop. The graph may be disconnected. Coverage at color 1 guarantees a present edge because the span is positive.",
+        "correspondence": {
+          "conclusion": "The greatest admissible span equals 23, so a span-23 coloring exists and every admissible span is at most 23.",
+          "correspondence": "Label all vertices by Fin 15 and store each edge as its increasing pair. The palette, coverage, properness and half-open spectrum clauses recover precisely the interval colorings of Section 1. IsGreatest expresses the maximum over these colorings and hence the maximum of W(G) over the graphs.",
+          "definitions": "Section 1 defines interval edge-coloring, graph span W(G), M(n), and the Takagi bound W*(n). Lemma 3.6 gives the value 23 at this order.",
+          "hypotheses": "The graph is finite and simple and has exactly fifteen vertices and at least one edge. Distinct incident edges have distinct colors, the full color palette is used, and each nonisolated spectrum is consecutive.",
+          "reviewer": "site-review-RDpBXmtoaktjCb9wjvW1uoEnpoFGunoyHKRs9r36EBo",
+          "scope": "This is the order-15 equality instance. Other orders have their own values and witnesses. The general odd-order classification and the remaining non-divisible clique-restricted cases of M_r(n) are separate problems raised in the same paragraph.",
+          "source_statement": "Lin's §11 conclusion, arXiv:2612.05310v1, printed page 31, asks which odd orders attain M(n) = W*(n), beginning at n = 15. The published question is the n = 15 instance."
+        },
+        "dependencies": "The frozen target imports Mathlib for Finset, natural numbers and IsGreatest. Lin's Lemma 3.6 evaluates the Takagi deficit at 15. TrureTuring's separately pinned proof uses the equivalent IntervalColoring.Coloring carrier and IntervalOrder15.exactOptimum15.",
+        "domains": "Exactly fifteen vertices, with the entire vertex set labeled by Fin 15. Edges are unordered pairs of distinct vertices, with no multiplicity. The palette and span are positive natural numbers.",
+        "evidence": {
+          "audit_sha256": "6f5655c50a60c98be9c64264061e7fdf09281c77e209252f5efa60c255d7519f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "81106173137ef3e58fe5b40885a55e5cd060ab05909e4e99d2679ad736174e3d"
+        },
+        "nonvacuity": "One edge with color 1 and thirteen isolated vertices gives an admissible span. Every admissible span is at most the number of edges by global color coverage, so the finite labeled graph model has a greatest admissible span.",
+        "preparer": "site-publication-bcbd71652475fd0e647687b3b005767d36f4af4e",
+        "reviewer": "site-review-RDpBXmtoaktjCb9wjvW1uoEnpoFGunoyHKRs9r36EBo",
+        "source_sha256": "f44a295a3a7d1ca26245106ad394a2e418979147b4642c9c9cdb1b46d4a39743",
+        "target_digest": "ea3c1ef7ae42eecb62ce34bf3cc37bb46536a4b7ffb7cc8fc79caf8a5cdafb68"
+      },
       "source": {
         "authors": [
           "Yu-Chia Lin"
@@ -34,7 +58,7 @@
         "revision": "bcbd71652475fd0e647687b3b005767d36f4af4e",
         "sha256": "f44a295a3a7d1ca26245106ad394a2e418979147b4642c9c9cdb1b46d4a39743"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ea3c1ef7ae42eecb62ce34bf3cc37bb46536a4b7ffb7cc8fc79caf8a5cdafb68"
     }
   }
